@@ -40,9 +40,13 @@ jobs:
   tofu:
     needs: check
     # Skipped until the GitHub App and AWS role are configured. Fork PRs don't get secrets, so skip those too.
+    # Dependabot PRs neither: they only bump actions (never the OpenTofu config), and its runs get Dependabot
+    # secrets, not the App key. A skipped required check counts as passed, so they can auto-merge.
     if: >-
       vars.TOFU_APP_CLIENT_ID != '' && vars.TOFU_AWS_ROLE_ARN != '' &&
-      (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository)
+      (github.event_name != 'pull_request' ||
+       (github.event.pull_request.head.repo.full_name == github.repository &&
+        github.event.pull_request.user.login != 'dependabot[bot]'))
     runs-on: ubuntu-latest
     concurrency:
       # main's plans, applies and drift checks share one queue, so nothing plans while an apply awaits approval.

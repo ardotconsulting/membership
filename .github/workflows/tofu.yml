@@ -69,7 +69,7 @@ jobs:
           tofu_version: ${{ env.TOFU_VERSION }}
           tofu_wrapper: false
       - id: app
-        uses: actions/create-github-app-token@v3.3.0
+        uses: actions/create-github-app-token@v3.4.0
         with:
           client-id: ${{ vars.TOFU_APP_CLIENT_ID }}
           private-key: ${{ secrets.TOFU_APP_PRIVATE_KEY }}
@@ -188,7 +188,7 @@ jobs:
           tofu_wrapper: false
       # A fresh token: the plan job's was revoked when that job ended.
       - id: app
-        uses: actions/create-github-app-token@v3.3.0
+        uses: actions/create-github-app-token@v3.4.0
         with:
           client-id: ${{ vars.TOFU_APP_CLIENT_ID }}
           private-key: ${{ secrets.TOFU_APP_PRIVATE_KEY }}

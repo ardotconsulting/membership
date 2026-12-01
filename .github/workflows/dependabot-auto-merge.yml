@@ -1,0 +1,25 @@
+name: Dependabot auto-merge
+
+# Turns on auto-merge for Dependabot's PRs: GitHub squash-merges each one once
+# the checks main requires (check, tofu, zizmor) pass. Its cooldown (see
+# dependabot.yml) already holds back releases younger than a week. The merge is
+# made with GITHUB_TOKEN, so it doesn't trigger the push workflows; action bumps
+# don't change the OpenTofu config, and the weekly drift check still runs.
+on: pull_request
+
+permissions: {}
+
+jobs:
+  auto-merge:
+    # The PR's author, not github.actor (re-runs and other events can carry a different actor).
+    if: github.event.pull_request.user.login == 'dependabot[bot]'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - name: Enable auto-merge (squash)
+        run: gh pr merge --auto --squash "$PR_URL"
+        env:
+          PR_URL: ${{ github.event.pull_request.html_url }}
+          GH_TOKEN: ${{ github.token }}

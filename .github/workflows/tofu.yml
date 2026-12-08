@@ -84,7 +84,7 @@ jobs:
           permission-organization-custom-org-roles: write
           permission-pages: write
 
-      - uses: aws-actions/configure-aws-credentials@v6.3.0
+      - uses: aws-actions/configure-aws-credentials@v6.3.2
         with:
           role-to-assume: ${{ vars.TOFU_AWS_ROLE_ARN }}
           aws-region: us-west-2
@@ -202,7 +202,7 @@ jobs:
           permission-organization-custom-org-roles: write
           permission-pages: write
 
-      - uses: aws-actions/configure-aws-credentials@v6.3.0
+      - uses: aws-actions/configure-aws-credentials@v6.3.2
         with:
           role-to-assume: ${{ vars.TOFU_AWS_ROLE_ARN }}
           aws-region: us-west-2
